@@ -9,8 +9,22 @@
 - 数据存储：微信小程序本地 Storage
 - 云端同步：暂未接入
 
+## 效果展示
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/home.png" width="240" alt="首页效果" /><br /><sub>首页：今日进度与任务列表</sub></td>
+    <td align="center"><img src="docs/screenshots/calendar.png" width="240" alt="日历效果" /><br /><sub>日历：月历与当日任务</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/statistics.png" width="240" alt="统计效果" /><br /><sub>统计：完成率、趋势与标签分布</sub></td>
+    <td align="center"><img src="docs/screenshots/mine.png" width="240" alt="我的页面效果" /><br /><sub>我的：资料、回收站与数据管理</sub></td>
+  </tr>
+</table>
+
 ## 目录
 
+- [效果展示](#效果展示)
 - [1. 功能特性](#1-功能特性)
 - [2. 技术栈与环境](#2-技术栈与环境)
 - [3. 快速开始](#3-快速开始)
@@ -90,6 +104,8 @@ ToDoList/
 ├─ PRIVACY.md                     # 隐私协议草稿与公众平台配置清单
 ├─ config/
 │  └─ oauth.js                    # 授权模式 mode、公众号后端 apiBase
+├─ docs/
+│  └─ screenshots/                # README 效果展示图
 ├─ images/                        # 8 张 81×81 tabBar 图标
 ├─ pages/
 │  ├─ splash/                     # 开屏
@@ -115,7 +131,7 @@ ToDoList/
    └─ oauth.js                    # OAuth 地址与资料请求
 ```
 
-`README.md`、`PRIVACY.md`、`server/` 已在 `project.config.json` 的 `packOptions.ignore` 中排除，不会进入小程序代码包。
+`docs/`、`README.md`、`PRIVACY.md`、`server/` 已在 `project.config.json` 的 `packOptions.ignore` 中排除，不会进入小程序代码包。
 
 ## 5. 页面与路由
 
@@ -422,7 +438,7 @@ PORT=3000
 - 自定义标签统一通过 `addCustomTag` / `getTags`，不要直接改 `customTags`；
 - 新增页面时同时补齐 `.js` / `.wxml` / `.wxss` / `.json`，并注册到 `app.json`；
 - 小程序端不引入第三方 UI 库；样式使用 `rpx` 与 `app.wxss` 中的 CSS 变量；
-- `README.md`、`PRIVACY.md`、`server/` 继续保持在 `packOptions.ignore` 中；
+- `README.md`、`PRIVACY.md`、`server/`、`docs/` 继续保持在 `packOptions.ignore` 中；
 - 不要把 `server/.env`、`project.private.config.json` 提交到仓库。
 
 ## 14. 手动验收清单
