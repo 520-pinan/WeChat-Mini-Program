@@ -1,0 +1,77 @@
+<view class="page theme-{{theme}}">
+  <view class="card form">
+    <input
+      class="title-input"
+      placeholder="准备做点什么？"
+      placeholder-class="input-placeholder"
+      value="{{title}}"
+      maxlength="60"
+      cursor-spacing="24"
+      bindinput="onTitleInput"
+    />
+    <textarea
+      class="note-input"
+      placeholder="补充说明（可选）"
+      placeholder-class="input-placeholder"
+      value="{{note}}"
+      maxlength="300"
+      auto-height
+      cursor-spacing="24"
+      bindinput="onNoteInput"
+    ></textarea>
+  </view>
+
+  <view class="card block">
+    <picker mode="date" value="{{date || today}}" start="2000-01-01" end="2100-12-31" bindchange="onDateChange">
+      <view class="row">
+        <text class="row-label">日期</text>
+        <view class="row-value">
+          <text class="{{date ? '' : 'muted'}}">{{dateLabel}}</text>
+          <text class="chevron">›</text>
+        </view>
+      </view>
+    </picker>
+    <view class="quick-row">
+      <view
+        wx:for="{{quickDates}}"
+        wx:key="value"
+        class="quick {{date === item.value ? 'active' : ''}}"
+        bindtap="setQuickDate"
+        data-value="{{item.value}}"
+      >{{item.label}}</view>
+      <view wx:if="{{date}}" class="quick" bindtap="clearDate">不设日期</view>
+    </view>
+  </view>
+
+  <view class="card block">
+    <text class="block-title">标签</text>
+    <view class="tags">
+      <view
+        wx:for="{{tags}}"
+        wx:key="key"
+        class="tag {{tag === item.key ? 'active' : ''}}"
+        bindtap="selectTag"
+        data-key="{{item.key}}"
+      >
+        <view class="tag-dot" style="background: {{item.color}}"></view>
+        <text>{{item.name}}</text>
+      </view>
+      <view class="tag tag-add" bindtap="addTag">
+        <text class="tag-add-plus">＋</text>
+        <text>自定义</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card block">
+    <view class="row">
+      <text class="row-label">标记为重要</text>
+      <switch checked="{{important}}" color="#16A34A" bindchange="onImportantChange" />
+    </view>
+  </view>
+
+  <view class="actions">
+    <view class="btn btn-primary" bindtap="save" aria-role="button">保存</view>
+    <view wx:if="{{id}}" class="btn btn-danger" bindtap="remove" aria-role="button">删除任务</view>
+  </view>
+</view>

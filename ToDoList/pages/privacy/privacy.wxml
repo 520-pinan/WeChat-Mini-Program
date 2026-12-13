@@ -1,0 +1,19 @@
+<view class="page theme-{{theme}}">
+  <view class="doc-head">
+    <text class="doc-title">用户隐私保护协议</text>
+    <text class="doc-meta">更新日期：{{updateDate}} · 生效日期：{{updateDate}}</text>
+  </view>
+
+  <view class="notice">
+    <text class="notice-text">本协议为小程序内展示版本。正式发布前，请根据实际开发者主体、联系方式以及微信公众平台《用户隐私保护指引》核对更新。</text>
+  </view>
+
+  <view class="section" wx:for="{{sections}}" wx:key="title">
+    <text class="h2">{{item.title}}</text>
+    <text class="p" wx:for="{{item.items}}" wx:for-item="paragraph" wx:key="*this">{{paragraph}}</text>
+  </view>
+
+  <view class="doc-footer">
+    <text class="footer-text">待办清单 · 用户隐私保护协议</text>
+  </view>
+</view>

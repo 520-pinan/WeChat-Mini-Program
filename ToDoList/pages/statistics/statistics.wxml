@@ -1,0 +1,88 @@
+<view class="page theme-{{theme}}">
+  <block wx:if="{{loggedIn}}">
+    <view wx:if="{{empty}}" class="card empty">
+      <view class="empty-icon">↗</view>
+      <text class="empty-title">还没有可统计的数据</text>
+      <text class="empty-text">完成任务后，这里会出现完成率、连续天数和标签分布。</text>
+      <view class="empty-action" bindtap="goHome">去添加任务</view>
+    </view>
+
+    <block wx:else>
+      <view class="card hero">
+        <view class="hero-head">
+          <text class="hero-label">全部任务完成率</text>
+          <text class="hero-total">{{stats.total}} 项</text>
+        </view>
+        <view class="hero-value">{{stats.rate}}<text class="hero-unit">%</text></view>
+        <view class="hero-track">
+          <view class="hero-fill" style="width: {{stats.rate}}%"></view>
+        </view>
+        <view class="hero-meta">
+          <text>已完成 {{stats.done}}</text>
+          <text>待办 {{stats.pending}}</text>
+        </view>
+      </view>
+
+      <view class="metrics">
+        <view class="card metric">
+          <text class="metric-num">{{stats.todayDone}}</text>
+          <text class="metric-label">今日完成</text>
+        </view>
+        <view class="card metric">
+          <text class="metric-num">{{stats.streak}}</text>
+          <text class="metric-label">连续天数</text>
+        </view>
+        <view class="card metric">
+          <text class="metric-num">{{stats.weekDone}}</text>
+          <text class="metric-label">近 7 天</text>
+        </view>
+      </view>
+
+      <view class="card panel">
+        <view class="panel-head">
+          <text class="panel-title">最近 7 天完成</text>
+          <text class="panel-sub">共 {{stats.weekDone}} 项</text>
+        </view>
+        <view class="bars">
+          <view class="bar-col" wx:for="{{last7}}" wx:key="key">
+            <text class="bar-count">{{item.count || ''}}</text>
+            <view class="bar-track">
+              <view class="bar-fill {{item.isToday ? 'today' : ''}}" style="height: {{item.bar}}rpx"></view>
+            </view>
+            <text class="bar-label {{item.isToday ? 'today' : ''}}">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="card panel">
+        <view class="panel-head">
+          <text class="panel-title">标签分布</text>
+          <text class="panel-sub">共 {{stats.total}} 项</text>
+        </view>
+        <view wx:if="{{tags.length}}">
+          <view class="tag-row" wx:for="{{tags}}" wx:key="key">
+            <view class="tag-line">
+              <view class="tag-name">
+                <view class="tag-dot" style="background: {{item.color}}"></view>
+                <text>{{item.name}}</text>
+              </view>
+              <text class="tag-count">{{item.count}} 项</text>
+            </view>
+            <view class="tag-track">
+              <view class="tag-fill" style="width: {{item.percent}}%; background: {{item.color}}"></view>
+            </view>
+          </view>
+        </view>
+        <text wx:else class="panel-empty">还没有带标签的任务</text>
+      </view>
+    </block>
+  </block>
+
+  <view wx:else class="card empty">
+    <view class="empty-icon">🔒</view>
+    <text class="empty-title">登录后查看统计</text>
+    <text class="empty-text">退出登录后完成率、连续天数和标签分布会立即隐藏。</text>
+    <view class="empty-action" bindtap="goLogin">微信授权登录</view>
+    <text class="guard-link" bindtap="openPrivacy">《用户隐私保护协议》</text>
+  </view>
+</view>

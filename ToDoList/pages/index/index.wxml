@@ -1,0 +1,121 @@
+<view class="page theme-{{theme}}">
+  <view class="header">
+    <text class="greeting">{{greeting}}</text>
+    <text class="date">{{dateText}}</text>
+  </view>
+
+  <block wx:if="{{loggedIn}}">
+    <view class="progress-card">
+      <view class="progress-top">
+        <text class="progress-title">今日进度</text>
+        <text class="progress-value">{{progress.done}} / {{progress.total}}</text>
+      </view>
+      <view class="progress-track">
+        <view class="progress-fill" style="width: {{progress.percent}}%"></view>
+      </view>
+      <text class="progress-hint">{{progressHint}}</text>
+    </view>
+
+    <view class="filters">
+      <view
+        wx:for="{{filters}}"
+        wx:key="key"
+        class="filter {{filter === item.key ? 'active' : ''}}"
+        bindtap="onFilter"
+        data-key="{{item.key}}"
+      >{{item.label}}</view>
+    </view>
+
+    <view class="section" wx:if="{{pending.length}}">
+      <view class="section-head">
+        <text class="section-title">待办</text>
+        <text class="section-count">{{pending.length}}</text>
+      </view>
+      <view class="card list">
+        <view wx:for="{{pending}}" wx:key="id" class="swipe-item">
+          <view class="swipe-delete" catchtap="deleteTask" data-id="{{item.id}}" aria-role="button" aria-label="删除">
+            <view class="trash-icon"></view>
+          </view>
+          <view
+            class="task swipe-content {{swipeOpenId == item.id ? 'open' : ''}}"
+            bindtap="openTask"
+            bindlongpress="onTaskLongPress"
+            bindtouchstart="onTaskTouchStart"
+            bindtouchend="onTaskTouchEnd"
+            data-id="{{item.id}}"
+          >
+            <view class="check-hit" catchtap="onToggleDone" data-id="{{item.id}}">
+              <view class="check"></view>
+            </view>
+            <view class="task-body">
+              <text class="task-title">{{item.title}}</text>
+              <view class="task-meta">
+                <text class="task-date {{item.overdue ? 'overdue' : ''}}">{{item.dateLabel}}</text>
+                <text class="task-tag" style="color: {{item.tagColor}}">{{item.tagName}}</text>
+              </view>
+            </view>
+            <view class="star {{item.important ? 'on' : ''}}" catchtap="onToggleImportant" data-id="{{item.id}}">{{item.important ? '★' : '☆'}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section" wx:if="{{finished.length}}">
+      <view class="section-head">
+        <text class="section-title">已完成</text>
+        <text class="section-count">{{finished.length}}</text>
+      </view>
+      <view class="card list">
+        <view wx:for="{{finished}}" wx:key="id" class="swipe-item">
+          <view class="swipe-delete" catchtap="deleteTask" data-id="{{item.id}}" aria-role="button" aria-label="删除">
+            <view class="trash-icon"></view>
+          </view>
+          <view
+            class="task swipe-content task-done {{swipeOpenId == item.id ? 'open' : ''}}"
+            bindtap="openTask"
+            bindlongpress="onTaskLongPress"
+            bindtouchstart="onTaskTouchStart"
+            bindtouchend="onTaskTouchEnd"
+            data-id="{{item.id}}"
+          >
+            <view class="check-hit" catchtap="onToggleDone" data-id="{{item.id}}">
+              <view class="check on">
+                <text class="check-mark">✓</text>
+              </view>
+            </view>
+            <view class="task-body">
+              <text class="task-title">{{item.title}}</text>
+              <view class="task-meta">
+                <text class="task-date">{{item.dateLabel}}</text>
+                <text class="task-tag" style="color: {{item.tagColor}}">{{item.tagName}}</text>
+              </view>
+            </view>
+            <view class="star {{item.important ? 'on' : ''}}" catchtap="onToggleImportant" data-id="{{item.id}}">{{item.important ? '★' : '☆'}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{isEmpty}}" class="card empty">
+      <view class="empty-icon">✓</view>
+      <text class="empty-title">{{emptyTitle}}</text>
+      <text class="empty-text">{{emptyText}}</text>
+      <view class="empty-action" bindtap="createTask">新建任务</view>
+    </view>
+
+    <view class="fab" bindtap="createTask" aria-role="button" aria-label="新建任务">
+      <view class="fab-icon">
+        <view class="fab-bar fab-bar-h"></view>
+        <view class="fab-bar fab-bar-v"></view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:else class="card empty">
+    <view class="empty-icon">🔒</view>
+    <text class="empty-title">登录后查看你的待办</text>
+    <text class="empty-text">退出登录后任务与统计会立即隐藏，重新登录后才会展示本机保存的数据。</text>
+    <view class="empty-action" bindtap="goLogin">微信授权登录</view>
+    <text class="guard-link" bindtap="openPrivacy">《用户隐私保护协议》</text>
+  </view>
+</view>

@@ -1,0 +1,14 @@
+<view class="page theme-{{theme}}">
+  <view wx:if="{{status === 'loading'}}" class="state">
+    <view class="spinner"></view>
+    <text class="state-title">正在获取微信资料</text>
+    <text class="state-text">请稍候，完成后会自动返回「我的」。</text>
+  </view>
+
+  <view wx:else class="state">
+    <view class="error-icon">!</view>
+    <text class="state-title">授权未完成</text>
+    <text class="state-text">{{message}}</text>
+    <view class="btn btn-primary retry-btn" bindtap="backToMine">返回我的</view>
+  </view>
+</view>

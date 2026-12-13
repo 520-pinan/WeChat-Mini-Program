@@ -1,0 +1,142 @@
+<view class="page theme-{{theme}}">
+  <view class="profile">
+    <view wx:if="{{loggedIn}}" class="avatar-btn">
+      <image wx:if="{{avatarUrl}}" class="avatar" src="{{avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar avatar-placeholder">{{initial}}</view>
+    </view>
+    <view wx:else class="avatar-btn" bindtap="authorizeWechat">
+      <view class="avatar avatar-placeholder">{{initial}}</view>
+    </view>
+    <view class="profile-info">
+      <view class="name-row">
+        <text class="name">{{nickname}}</text>
+      </view>
+      <text class="profile-sub">{{loggedIn ? '已登录 · 微信头像昵称' : '未登录 · 点击头像授权'}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loggedIn}}" class="card stats" bindtap="goStatistics">
+    <view class="stat">
+      <text class="stat-num">{{stats.total}}</text>
+      <text class="stat-label">全部任务</text>
+    </view>
+    <view class="stat">
+      <text class="stat-num">{{stats.done}}</text>
+      <text class="stat-label">已完成</text>
+    </view>
+    <view class="stat">
+      <text class="stat-num">{{stats.rate}}%</text>
+      <text class="stat-label">完成率</text>
+    </view>
+    <text class="chevron">›</text>
+  </view>
+
+  <view class="card menu">
+    <view wx:if="{{!loggedIn}}" class="menu-item" bindtap="authorizeWechat">
+      <text class="menu-label">微信授权登录</text>
+      <view class="menu-value">
+        <text>未登录</text>
+        <text class="chevron">›</text>
+      </view>
+    </view>
+    <view class="menu-item" bindtap="chooseTheme">
+      <text class="menu-label">外观</text>
+      <view class="menu-value">
+        <text>{{themeModeLabel}}</text>
+        <text class="chevron">›</text>
+      </view>
+    </view>
+    <view wx:if="{{loggedIn}}" class="menu-item" bindtap="clearDone">
+      <text class="menu-label">清除已完成</text>
+      <view class="menu-value">
+        <text>{{stats.done}} 项</text>
+        <text class="chevron">›</text>
+      </view>
+    </view>
+    <view wx:if="{{loggedIn}}" class="menu-item" bindtap="goTrash">
+      <text class="menu-label">回收站</text>
+      <view class="menu-value">
+        <text>{{trashCount}} 项</text>
+        <text class="chevron">›</text>
+      </view>
+    </view>
+    <view wx:if="{{loggedIn}}" class="menu-item" bindtap="clearAll">
+      <text class="menu-label danger-text">清空所有数据</text>
+      <text class="chevron">›</text>
+    </view>
+  </view>
+
+  <view class="card menu">
+    <view class="menu-item" bindtap="about">
+      <text class="menu-label">关于</text>
+      <view class="menu-value">
+        <text>v1.0.0</text>
+        <text class="chevron">›</text>
+      </view>
+    </view>
+    <view class="menu-item" bindtap="openPrivacy">
+      <text class="menu-label">隐私保护协议</text>
+      <text class="chevron">›</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loggedIn}}" class="logout" bindtap="logout">退出登录</view>
+
+  <text class="footer">简单记录，专注当下</text>
+
+  <view wx:if="{{showAuthPrompt}}" class="mask" bindtap="closeAuthPrompt">
+    <view class="auth-sheet" catchtap="noop">
+      <block wx:if="{{authStep === 1}}">
+        <text class="sheet-title">微信授权登录</text>
+        <text class="sheet-desc">{{authHint}}</text>
+
+        <view class="agree-row">
+          <view class="agree-check {{agreed ? 'on' : ''}}" bindtap="toggleAgree">
+            <text wx:if="{{agreed}}" class="agree-mark">✓</text>
+          </view>
+          <text class="agree-text" bindtap="toggleAgree">我已阅读并同意</text>
+          <text class="agree-link" catchtap="openPrivacy">《用户隐私保护协议》</text>
+        </view>
+
+        <view class="sheet-actions">
+          <view class="sheet-btn sheet-ghost" bindtap="closeAuthPrompt">取消</view>
+          <view class="sheet-btn sheet-primary {{agreed ? '' : 'disabled'}}" bindtap="startAuth">{{authButtonText}}</view>
+        </view>
+      </block>
+
+      <block wx:else>
+        <text class="sheet-title">确认微信资料</text>
+        <text class="sheet-desc">通过微信官方头像昵称能力选择头像、确认昵称；完成后保存到本机。</text>
+
+        <view class="auth-avatar-wrap">
+          <view class="auth-avatar-box">
+            <image wx:if="{{authAvatarUrl}}" class="auth-avatar" src="{{authAvatarUrl}}" mode="aspectFill" />
+            <view wx:else class="auth-avatar auth-avatar-empty">＋</view>
+            <button
+              class="auth-avatar-hit"
+              open-type="chooseAvatar"
+              bindchooseavatar="onChooseAvatar"
+              aria-label="选择微信头像"
+            ></button>
+          </view>
+        </view>
+        <text class="auth-avatar-tip">{{authAvatarUrl ? '已选择头像' : '点击选择微信头像'}}</text>
+
+        <input
+          class="auth-nickname"
+          type="nickname"
+          maxlength="16"
+          placeholder="点击输入框可使用微信昵称"
+          placeholder-class="auth-nickname-ph"
+          value="{{authNickname}}"
+          bindinput="onAuthNicknameInput"
+        />
+
+        <view class="sheet-actions">
+          <view class="sheet-btn sheet-ghost" bindtap="backAuthStep">返回</view>
+          <view class="sheet-btn sheet-primary" bindtap="confirmAuth">完成登录</view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

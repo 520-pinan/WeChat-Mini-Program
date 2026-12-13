@@ -1,0 +1,10 @@
+<view class="splash">
+  <view class="splash-logo">
+    <view class="logo-check">
+      <view class="check-bar check-bar-short"></view>
+      <view class="check-bar check-bar-long"></view>
+    </view>
+  </view>
+  <text class="splash-title">待办清单</text>
+  <text class="splash-sub">专注今天，轻松前行</text>
+</view>

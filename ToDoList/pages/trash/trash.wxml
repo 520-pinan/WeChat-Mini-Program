@@ -1,0 +1,31 @@
+<view class="page theme-{{theme}}">
+  <view class="head">
+    <text class="head-title">回收站</text>
+    <text class="head-sub">删除的任务会保留在这里，可随时还原或彻底删除。</text>
+  </view>
+
+  <block wx:if="{{items.length}}">
+    <view class="card list">
+      <view wx:for="{{items}}" wx:key="id" class="item">
+        <view class="item-main">
+          <text class="item-title">{{item.title}}</text>
+          <view class="item-meta">
+            <text class="item-tag" style="color: {{item.tagColor}}">{{item.tagName}}</text>
+            <text class="item-date">{{item.deletedLabel}}</text>
+          </view>
+        </view>
+        <view class="item-actions">
+          <view class="action restore" catchtap="restore" data-id="{{item.id}}">还原</view>
+          <view class="action destroy" catchtap="destroy" data-id="{{item.id}}">彻底删除</view>
+        </view>
+      </view>
+    </view>
+    <view class="clear" bindtap="clearAll">清空回收站</view>
+  </block>
+
+  <view wx:else class="card empty">
+    <view class="empty-icon">🗑</view>
+    <text class="empty-title">回收站是空的</text>
+    <text class="empty-text">删除的任务会暂时保存在这里，方便随时还原。</text>
+  </view>
+</view>

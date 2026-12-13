@@ -1,0 +1,113 @@
+.form {
+  padding: 32rpx 28rpx;
+}
+
+.title-input {
+  width: 100%;
+  color: var(--text);
+  font-size: 38rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.note-input {
+  width: 100%;
+  min-height: 140rpx;
+  margin-top: 24rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid var(--line);
+  color: var(--text-2);
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.input-placeholder {
+  color: var(--text-3);
+  font-weight: 400;
+}
+
+.block {
+  margin-top: 24rpx;
+  padding-bottom: 4rpx;
+}
+
+.block-title {
+  display: block;
+  padding: 28rpx 28rpx 0;
+  color: var(--text-3);
+  font-size: 26rpx;
+}
+
+.quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 20rpx 28rpx 28rpx;
+}
+
+.quick {
+  margin: 0 16rpx 8rpx 0;
+  padding: 12rpx 26rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 999rpx;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 24rpx;
+  line-height: 1.4;
+}
+
+.quick.active {
+  border-color: transparent;
+  background: var(--primary-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 20rpx 28rpx 28rpx;
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  margin: 0 16rpx 12rpx 0;
+  padding: 14rpx 26rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 999rpx;
+  color: var(--text-2);
+  font-size: 26rpx;
+  line-height: 1;
+}
+
+.tag.active {
+  border-color: transparent;
+  background: var(--primary-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tag-add {
+  border-style: dashed;
+  color: var(--text-3);
+}
+
+.tag-add-plus {
+  margin-right: 6rpx;
+  font-size: 26rpx;
+}
+
+.tag-dot {
+  width: 12rpx;
+  height: 12rpx;
+  margin-right: 10rpx;
+  border-radius: 50%;
+}
+
+.actions {
+  margin-top: 48rpx;
+}
+
+.actions .btn + .btn {
+  margin-top: 20rpx;
+}

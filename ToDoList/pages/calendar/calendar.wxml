@@ -1,0 +1,75 @@
+<view class="page theme-{{theme}}">
+  <block wx:if="{{loggedIn}}">
+    <view class="card cal">
+      <view class="cal-head">
+        <view class="nav-btn" bindtap="prevMonth">‹</view>
+        <view class="cal-center">
+          <text class="month">{{monthLabel}}</text>
+          <text class="today-link" bindtap="goToday">回到今天</text>
+        </view>
+        <view class="nav-btn" bindtap="nextMonth">›</view>
+      </view>
+
+      <view class="weekdays">
+        <text class="weekday">日</text>
+        <text class="weekday">一</text>
+        <text class="weekday">二</text>
+        <text class="weekday">三</text>
+        <text class="weekday">四</text>
+        <text class="weekday">五</text>
+        <text class="weekday">六</text>
+      </view>
+
+      <view class="grid">
+        <view
+          wx:for="{{days}}"
+          wx:key="key"
+          class="cell {{item.inMonth ? '' : 'out'}} {{item.isToday ? 'today' : ''}} {{item.selected ? 'selected' : ''}}"
+          bindtap="selectDay"
+          data-key="{{item.key}}"
+        >
+          <view class="cell-day">{{item.day}}</view>
+          <view wx:if="{{item.count}}" class="dot {{item.hasOpen ? '' : 'done'}}"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="day-head">
+      <text class="day-title">{{selectedLabel}}</text>
+      <text class="day-count">{{tasks.length}} 项</text>
+    </view>
+
+    <view wx:if="{{tasks.length}}" class="card list">
+      <view wx:for="{{tasks}}" wx:key="id" class="task" bindtap="openTask" data-id="{{item.id}}">
+        <view class="check-hit" catchtap="toggleDone" data-id="{{item.id}}">
+          <view class="check {{item.done ? 'on' : ''}}">
+            <text wx:if="{{item.done}}" class="check-mark">✓</text>
+          </view>
+        </view>
+        <view class="task-body">
+          <text class="task-title {{item.done ? 'done' : ''}}">{{item.title}}</text>
+          <view class="task-meta">
+            <text class="task-tag" style="color: {{item.tagColor}}">{{item.tagName}}</text>
+            <text wx:if="{{item.important}}" class="important">★ 重要</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="card empty">
+      <view class="empty-icon">☀</view>
+      <text class="empty-title">这一天还没有任务</text>
+      <text class="empty-text">给这天安排一件小事，或者留白休息。</text>
+    </view>
+
+    <view class="add-btn" bindtap="createTask">+ 添加任务</view>
+  </block>
+
+  <view wx:else class="card empty">
+    <view class="empty-icon">🔒</view>
+    <text class="empty-title">登录后查看日历</text>
+    <text class="empty-text">登录后才能查看按日期安排的任务，退出登录后会自动隐藏。</text>
+    <view class="empty-action" bindtap="goLogin">微信授权登录</view>
+    <text class="guard-link" bindtap="openPrivacy">《用户隐私保护协议》</text>
+  </view>
+</view>
