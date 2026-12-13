@@ -11,6 +11,18 @@
 
 ## 效果展示
 
+### 启动与未登录
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/splash.png" width="220" alt="启动页效果" /><br /><sub>启动页：绿色渐变与 Logo</sub></td>
+    <td align="center"><img src="docs/screenshots/home-logged-out.png" width="220" alt="未登录首页效果" /><br /><sub>未登录首页：登录引导</sub></td>
+    <td align="center"><img src="docs/screenshots/mine-logged-out.png" width="220" alt="未登录我的页面效果" /><br /><sub>未登录我的：仅保留登录与基础设置</sub></td>
+  </tr>
+</table>
+
+### 登录后
+
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/home.png" width="240" alt="首页效果" /><br /><sub>首页：今日进度与任务列表</sub></td>
